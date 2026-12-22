@@ -1,0 +1,8 @@
+#pragma once
+
+namespace appearance_studio {
+inline constexpr char id[] = R"manifest(@plugin_id@)manifest";
+inline constexpr char name[] = R"manifest(@plugin_name@)manifest";
+inline constexpr char author[] = R"manifest(@plugin_author@)manifest";
+inline constexpr char version[] = R"manifest(@plugin_version@)manifest";
+}
