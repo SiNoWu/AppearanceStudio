@@ -18,18 +18,5 @@ cmake --install .build --config RelWithDebInfo --component PluginRuntime --prefi
 
 ## 发布到 GitHub
 
-1. 新建一个公开 GitHub 仓库，以上传本目录中的源码、构建文件和许可证。生成目录 `.build/` 与 `dist/` 由 Git 忽略。
-2. 用实际的 `用户名/仓库名` 生成 Release 附件。
+1. 在 Cabbird 按 **Insert**，打开 **插件 → 第三方插件**，添加 [Appearance Studio 插件源](https://github.com/SiNoWu/AppearanceStudio/releases/latest/download/pluginmaster.json)。刷新后从 **可用** 安装，再在 **已安装** 启用并验证功能。
 
-   ```powershell
-   ./New-ReleaseAssets.ps1 `
-       -PackagePath ./.build/stage/Cabbird/plugins/AppearanceStudio `
-       -ValidatorPath 'D:/Tools/cabbird-plugin.exe' `
-       -Repository 'SiNoWu/AppearanceStudio'
-   ```
-
-3. 在 GitHub 仓库的 **Releases → Draft a new release** 新建标签。标签使用脚本输出的版本，例如 `v1.1.0`，并选中对应的源码提交。
-4. 把 `dist` 中的 `appearance-studio.tools-1.1.0.zip` 和 `pluginmaster.json` 同时上传为附件，发布为正式 Release。ZIP 文件名需要与生成的目录一致。
-5. 在 Cabbird 按 **Insert**，打开 **插件 → 第三方插件**，添加 [Appearance Studio 插件源](https://github.com/SiNoWu/AppearanceStudio/releases/latest/download/pluginmaster.json)。刷新后从 **可用** 安装，再在 **已安装** 启用并验证功能。
-
-发布更新时只需递增 `manifest.json` 的版本，重新构建并发布同版本标签和附件。保持插件 ID 稳定，原设置和更新记录会继续归属这个独立插件。原 AppearanceTools 的设置属于旧 ID，首次安装独立版会使用自己的配置目录。
